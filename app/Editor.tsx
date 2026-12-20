@@ -32,9 +32,9 @@ export default function Editor({ lead, close, saved }: Props) {
   }
 
   return <dialog ref={dialog} onCancel={event => { event.preventDefault(); if (!busy) close() }}
-    aria-labelledby="title" className="panel m-auto w-[min(94%,36rem)] p-6 backdrop:bg-stone-900/35">
+    aria-labelledby="title" className="panel m-auto w-[min(94%,36rem)] border-t-4 border-t-[#ef9c50] p-6 backdrop:bg-stone-900/35">
     <form onSubmit={submit}>
-      <h2 id="title" className="mb-5 text-xl font-semibold">{lead ? 'Edit lead' : 'Add lead'}</h2>
+      <h2 id="title" className="mb-5 text-2xl font-semibold text-teal-950">{lead ? 'Edit lead' : 'Add lead'}</h2>
       <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2">
         <label>Full name<input name="full_name" required maxLength={120} defaultValue={lead?.full_name} /></label>
         <label>Company name<input name="company" required maxLength={120} defaultValue={lead?.company} /></label>
@@ -50,7 +50,7 @@ export default function Editor({ lead, close, saved }: Props) {
       </fieldset>
       {error && <p role="alert" className="mt-3 text-red-800">{error}</p>}
       <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-        
+
         <button disabled={busy} type="button" onClick={close} className="secondary">Cancel</button>
         <button disabled={busy} className="primary">{busy ? 'Saving…' : lead ? 'Save changes' : 'Add lead'}</button>
         {lead && <button disabled={busy} name="delete" formNoValidate className="order-first mr-auto text-red-800">Delete</button>}
